@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A sample quote follow-up tracker for a small service business."><title>Quote Follow-Up Tracker</title>
+<style>
+:root{color-scheme:light;--paper:#f7f5ef;--ink:#192d29;--muted:#50635c;--line:#d0d9cf;--accent:#135447;--white:#fff;--due:#fce5ce;--dueink:#693912;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:36px 24px 58px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding-bottom:19px}.brand{font-weight:780;letter-spacing:-.035em}.mark{display:inline-grid;place-items:center;width:36px;height:36px;margin-right:10px;border-radius:10px;background:var(--accent);color:white}.tag,.pill{border-radius:999px;padding:5px 11px;font-size:.77rem;font-weight:720;background:#e0efe7;color:#184d3d}.hero{padding:36px 0 23px}.eyebrow{font-weight:780;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;color:var(--accent)}h1,h2,p{margin:0}h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.03;letter-spacing:-.075em;margin:8px 0 11px}p{color:var(--muted)}.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}.count,.pane{border:1px solid var(--line);border-radius:var(--radius);background:white}.count{padding:12px 16px;color:var(--muted)}.count strong{display:block;color:var(--ink);font-size:1.65rem;line-height:1.2}.count:first-child{background:#e6eee3}.workspace{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:16px;align-items:start}.pane{padding:19px}.bar,.actions{display:flex;gap:9px;align-items:center;justify-content:space-between}.actions{flex-wrap:wrap;justify-content:flex-start}.bar{flex-wrap:wrap}.filter{display:flex;gap:8px;align-items:center;margin:14px 0}.list{display:grid;gap:8px}h2{font-size:1.25rem;letter-spacing:-.035em}.card{display:block;text-align:left;width:100%;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);cursor:pointer;font:inherit}.card:hover,.card[aria-pressed=true]{border-color:var(--accent);background:#edf5ee}.cardrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:start}.cardcopy{min-width:0;overflow-wrap:anywhere}.card small,.meta{display:block;color:var(--muted);margin-top:3px}.pill.due{background:var(--due);color:var(--dueink)}.pill.closed{background:#eaece9;color:#47544e}.detail{display:grid;gap:15px}.request{border-left:3px solid #80ab93;padding:9px 12px;background:#f2f6f0;border-radius:0 9px 9px 0;overflow-wrap:anywhere}.fieldrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}label{display:grid;min-width:0;gap:4px;font-size:.84rem;font-weight:600;color:var(--muted)}input,select,textarea{width:100%;border:1px solid #aabbb0;border-radius:9px;padding:9px;background:#fff;color:var(--ink);font:inherit;min-width:0}input[type=date]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;min-height:38px}input[type=date]::-webkit-date-and-time-value{margin:0;text-align:center}textarea{resize:vertical;min-height:142px;font-size:.91rem}button.btn{border:1px solid var(--accent);background:var(--accent);color:white;border-radius:9px;font:inherit;font-size:.86rem;font-weight:700;min-height:38px;padding:7px 12px;cursor:pointer}.btn.ghost{background:white;color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #aa772e;outline-offset:2px}.note{font-size:.81rem}.foot{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}dialog{max-height:90vh;width:min(470px,calc(100% - 32px));border:1px solid var(--line);border-radius:16px;color:var(--ink);background:white;padding:22px}dialog::backdrop{background:#142e29aa}dialog form{display:grid;gap:11px}dialog textarea{min-height:80px}.status{color:var(--accent);min-height:1.35em}
+@media(max-width:700px){main{padding:20px 14px 34px}.workspace{grid-template-columns:minmax(0,1fr)}.hero{padding-top:25px}.counts{gap:7px}.count{padding:9px;font-size:.81rem}.count strong{font-size:1.4rem}.pane{padding:14px}}@media(max-width:365px){.brand{font-size:.84rem}.tag{font-size:.65rem}.fieldrow{grid-template-columns:1fr}}@media(prefers-reduced-motion:no-preference){.card,button{transition:background .16s,border-color .16s}}
+.badges{display:flex;flex-direction:column;align-items:flex-end;gap:5px}.badges .pill{white-space:nowrap}.pill.today{background:#f8edc9;color:#624b07}.follow-up{border:1px solid var(--line);border-radius:12px;background:#f5f8f3;padding:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.btn:disabled{opacity:.52;cursor:not-allowed}</style></head>
+<body><main>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">↗</span>Fox Hollow Services</div><span class="tag">FICTIONAL DEMO</span></header>
+<section class="hero"><p class="eyebrow">Small business operations</p><h1>Quote Follow-Up<br>Tracker</h1><p>Turn scattered inquiries into a follow-up list. Draft the next reply without sending it.</p></section>
+<section class="counts" aria-label="Inquiry summary"><div class="count"><strong id="dueCount">0</strong>Due now</div><div class="count"><strong id="openCount">0</strong>Open inquiries</div><div class="count"><strong id="closedCount">0</strong>Closed</div></section>
+<div class="workspace"><section class="pane"><div class="bar"><h2>Inquiry queue</h2><button class="btn" id="add" type="button">+ Add inquiry</button></div>
+<div class="filter"><label class="sr" for="filter">Filter inquiries</label><select id="filter"><option value="all">All inquiries</option><option value="due">Due now</option><option value="open">Open</option><option value="closed">Closed</option></select></div><div class="list" id="list"></div></section>
+<section class="pane detail" id="detail" aria-label="Selected inquiry"></section></div>
+<footer class="foot"><p class="note">Demo only. Use fictional details. Changes stay in this browser when local storage is available.</p><button class="btn ghost" id="reset" type="button">Reset demo</button></footer>
+<div id="announce" class="sr" role="status"></div>
+<dialog id="newDialog"><form id="newForm"><h2>Add an inquiry</h2><p class="note">Use fictional contact and project details.</p>
+<label>Customer name<input name="customer" required maxlength="80" placeholder="e.g. Taylor Brook"></label><label>Service requested<input name="service" required maxlength="110" placeholder="e.g. Fence repair"></label>
+<div class="fieldrow"><label>Channel<select name="channel"><option>Text</option><option>Email</option><option>Phone</option></select></label><label>Follow-up date<input name="due" type="date" required></label></div>
+<label>Notes<textarea name="notes" required maxlength="500" placeholder="What's needed?"></textarea></label>
+<div class="actions"><button class="btn" type="submit">Add inquiry</button><button class="btn ghost" type="button" id="cancelAdd">Cancel</button></div></form></dialog>
+<dialog id="followDialog"><form id="followForm"><h2>Mark followed up</h2><p class="note">Records today’s follow-up without changing the quote’s status. No message is sent.</p><label>Next follow-up date (optional)<input name="next" type="date"></label><p class="note">Clear the date to leave this quote without a reminder.</p><div class="actions"><button class="btn" type="submit">Save follow-up</button><button class="btn ghost" type="button" id="cancelFollow">Cancel</button></div></form></dialog>
+<dialog id="resetDialog"><form method="dialog"><h2>Reset the demo?</h2><p>This clears changes and restores the sample inquiries.</p><div class="actions"><button class="btn ghost" value="cancel">Cancel</button><button class="btn" value="reset">Reset sample data</button></div></form></dialog>
+</main>
+<script>
+'use strict';
+const STATUSES=['New','Drafted','Quote sent','Closed'];
+const STORAGE='fox-hollow-quote-tracker-v1';
+const $=s=>document.querySelector(s);
+const date=(offset=0,now=new Date())=>{const d=new Date(now);d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
+const displayDate=s=>s?new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}).format(new Date(s+'T12:00:00')):'No date';
+const seed=()=>[
+ {id:'q1',customer:'Maya Rivera',service:'Fence gate repair',channel:'Text',due:date(-1),status:'New',notes:'The backyard gate drags and sometimes won’t latch. Customer asked whether photos would help before scheduling.',draft:''},
+ {id:'q2',customer:'Noah Finch',service:'Deck staining',channel:'Email',due:date(0),status:'Quote sent',notes:'A written estimate was sent. Customer asked if the work could be done next month.',draft:''},
+ {id:'q3',customer:'Avery Chen',service:'Gutter cleaning',channel:'Phone',due:date(3),status:'Drafted',notes:'Two-story home. Customer wants to know whether the detached garage is included.',draft:''},
+ {id:'q4',customer:'Sam Brooks',service:'Patio pressure wash',channel:'Email',due:date(-4),status:'Closed',notes:'Customer accepted the estimate and confirmed the appointment.',draft:''}
+];
+const urgency=(x,today=date())=>x.status==='Closed'||!x.due||x.due>today?'':x.due<today?'Overdue':'Due today';
+const isDue=(x,today=date())=>Boolean(urgency(x,today));
+function logFollowUp(x,next,today=date()){x.lastFollowUp=today;x.due=next||'';return x;}
+const visible=(x,f,today=date())=>f==='all'||(f==='due'&&isDue(x,today))||(f==='open'&&x.status!=='Closed')||(f==='closed'&&x.status==='Closed');
+function makeDraft(x){
+ const first=x.customer.trim().split(/\s+/)[0];
+ if(x.status==='Quote sent')return 'Hi '+first+', thanks again for asking about '+x.service+'. I’m checking in on the quote I sent. Do you have any questions about the scope or timing? If you’d like to move forward, let me know what dates work for you.\n\nFox Hollow Services';
+ return 'Hi '+first+', thanks for reaching out about '+x.service+'. I’m following up so I can put together an accurate quote. Could you share any details or photos that would help us understand the job, along with your preferred timing?\n\nFox Hollow Services';
+}
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+function button(txt,fn,style='ghost'){const n=el('button','btn '+style,txt);n.type='button';n.addEventListener('click',fn);return n;}
+function read(){try{const v=JSON.parse(localStorage.getItem(STORAGE));return Array.isArray(v)?v:seed();}catch{return seed();}}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(records));}catch{}}
+function announce(t){$('#announce').textContent=t;}
+let records=read(), selected=records[0]?.id, filter='all';
+function renderQueue(){
+ const filtered=records.filter(x=>visible(x,filter)).sort((a,b)=>(a.status==='Closed')-(b.status==='Closed')||(a.due||'9999').localeCompare(b.due||'9999'));
+ $('#dueCount').textContent=records.filter(x=>isDue(x)).length;
+ $('#openCount').textContent=records.filter(x=>x.status!=='Closed').length;
+ $('#closedCount').textContent=records.filter(x=>x.status==='Closed').length;
+ if(!filtered.some(x=>x.id===selected)) selected=filtered[0]?.id;
+ const list=$('#list'); list.replaceChildren();
+ if(!filtered.length)list.append(el('p','note','No inquiries match this filter.'));
+ for(const x of filtered){
+  const n=el('button','card');n.type='button';n.setAttribute('aria-pressed',String(x.id===selected));n.dataset.id=x.id;
+  const row=el('span','cardrow'), badges=el('span','badges'), flag=urgency(x);badges.append(el('span','pill '+(x.status==='Closed'?'closed':''),x.status));if(flag)badges.append(el('span','pill '+(flag==='Overdue'?'due':'today'),flag));const copy=el('span','cardcopy');copy.append(el('strong','',x.service),el('small','',x.customer+' · '+x.channel+' · '+displayDate(x.due)));row.append(copy,badges);n.append(row);
+  n.addEventListener('click',()=>{selected=x.id;render();if(matchMedia('(max-width:700px)').matches)$('#detail').scrollIntoView({block:'start'});});list.append(n);
+ }
+}
+function render(){
+ renderQueue();const pane=$('#detail');pane.replaceChildren();
+ const x=records.find(r=>r.id===selected);if(!x){pane.append(el('h2','','No inquiry selected'),el('p','note','Choose another filter or add a sample inquiry.'));return;}
+ const head=el('div');head.append(el('h2','',x.service),el('p','meta',x.customer+' · '+x.channel));pane.append(head);
+ const fields=el('div','fieldrow'), sl=el('label','','Status'), dl=el('label','','Follow-up date'), s=el('select'), d=el('input');
+ for(const opt of STATUSES){const o=el('option','',opt);o.value=opt;s.append(o);}s.value=x.status;d.type='date';d.value=x.due;
+ s.addEventListener('change',()=>{x.status=s.value;save();render();announce('Status changed to '+x.status+'.');});
+ d.addEventListener('change',()=>{x.due=d.value;save();renderQueue();if(selected!==x.id) render();announce('Follow-up date updated.');});
+ sl.append(s);dl.append(d);fields.append(sl,dl);pane.append(fields);
+ const follow=el('div','follow-up');
+ const mark=button('Mark followed up',()=>{followTarget=x.id;const f=$('#followForm');f.elements.next.min=date();f.elements.next.value=date(3);$('#followDialog').showModal();});
+ mark.disabled=x.status==='Closed';follow.append(el('p','note',x.lastFollowUp?'Last followed up: '+displayDate(x.lastFollowUp):'No follow-up logged yet.'),mark);
+ pane.append(follow,el('p','request',x.notes));
+ const lab=el('label','','Reply draft'), ta=el('textarea'), feedback=el('p','note status');feedback.setAttribute('role','status');
+ ta.value=x.draft;ta.placeholder=x.status==='Closed'?'This inquiry is closed.':'Generate a draft, then edit it here.';ta.maxLength=1600;
+ ta.addEventListener('input',()=>{x.draft=ta.value;save();});lab.append(ta);
+ const group=el('div','actions');
+ group.append(button('Make draft',()=>{if(x.draft.trim()&&!window.confirm('Replace the current draft?'))return; x.draft=makeDraft(x);if(x.status==='New')x.status='Drafted';s.value=x.status; save();ta.value=x.draft;renderQueue();feedback.textContent='Draft ready to review. Nothing sent.';ta.focus();},''),button('Copy draft',async()=>{if(!ta.value.trim()){feedback.textContent='Make or type a draft first.';return;}try{await navigator.clipboard.writeText(ta.value);feedback.textContent='Copied. Nothing sent.';}catch{ta.focus();ta.select();feedback.textContent='Draft selected. Use your device’s Copy command.';}}));
+ pane.append(lab,group,el('p','note','Drafts use local templates. Review the wording before using it. No email or text is sent.'),feedback);
+}
+$('#filter').addEventListener('change',e=>{filter=e.target.value;render();});
+$('#add').addEventListener('click',()=>{$('#newForm').reset();$('#newForm').elements.due.value=date();$('#newDialog').showModal();});
+$('#cancelAdd').addEventListener('click',()=>$('#newDialog').close());
+$('#newForm').addEventListener('submit',e=>{
+ e.preventDefault();const data=new FormData(e.currentTarget), val=k=>String(data.get(k)||'').trim();
+ if(!val('customer')||!val('service')||!val('notes')||!val('due')){announce('Please fill all fields.');return;}
+ const id=globalThis.crypto?.randomUUID?.()??String(Date.now());
+ records.push({id,customer:val('customer'),service:val('service'),channel:val('channel'),due:val('due'),notes:val('notes'),status:'New',draft:''});
+ filter='all';$('#filter').value=filter;selected=id;save();$('#newDialog').close();render();announce('Inquiry added.');
+ if(matchMedia('(max-width:700px)').matches)$('#detail').scrollIntoView({block:'start'});
+});
+let followTarget;
+$('#cancelFollow').addEventListener('click',()=>$('#followDialog').close());
+$('#followForm').addEventListener('submit',e=>{
+ e.preventDefault();const x=records.find(r=>r.id===followTarget);if(!x||x.status==='Closed'){ $('#followDialog').close();return; }
+ const next=e.currentTarget.elements.next.value;logFollowUp(x,next);save();$('#followDialog').close();
+ if(!visible(x,filter)){$('#filter').value='all';filter='all';}
+ selected=x.id;render();announce(next?'Follow-up recorded. Next follow-up: '+displayDate(next)+'.':'Follow-up recorded without a reminder date.');
+});
+$('#reset').addEventListener('click',()=>{$('#resetDialog').returnValue='';$('#resetDialog').showModal();});
+$('#resetDialog').addEventListener('close',()=>{if($('#resetDialog').returnValue!=='reset')return; records=seed();selected=records[0].id;filter='all';$('#filter').value=filter;save();render();announce('Sample data restored.');});
+render();
+</script></body></html>
